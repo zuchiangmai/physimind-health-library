@@ -1,6 +1,6 @@
 # Content Layout, Frontmatter and Validation
 
-Status: **v0.5 (2026-12-09)**. Implemented in `src/core/` (`phl validate`, and the builder used by `publish.sh`).
+Status: **v0.5.1 (2026-12-09)**. Implemented in `src/core/` (`phl validate`, and the builder used by `publish.sh`).
 
 Experts' content is not reviewed. This means **the validator is the only gate**:
 
@@ -68,13 +68,14 @@ content/
   - To withdraw a file, a PR deletes it and adds an entry to `withdrawn.json` with the sha256 of the published bytes, the path, the reason and the date.
   - The builder copies the list into the manifest and `/index`, and refuses any library whose files include a withdrawn hash.
   - Withdrawing a whole library sets `"status": "withdrawn", "withdrawnAt": "YYYY-MM-DD", "reason": "…"` in `library.json`.
-- **Branch protection on `main`: not enabled (owner decision, 2026-12-09).** Consequences:
-  - Anyone with push access can change `main` without a PR, a passing check or the owner's approval. `CODEOWNERS` is advisory only.
-  - **`reviewed` therefore means "recorded in `reviews.json` on `main` by someone with push access"**, not "approved on a PR". The owner controls who has push access.
-  - Versions and `reviews.json` rely on `main` never being rewritten. `publish.sh` defends against that: it refuses unless the last published commit is an ancestor of the new one, and keeps the high-water refusal (deployment.md §7). A rewrite is fixed by a forward commit on `main`, never by publishing around it.
+- **`main` is protected by a repository ruleset (owner decision, 2026-12-09): every change needs a pull request (no approvals required), and force-pushes and deleting `main` are blocked.** Consequences:
+  - Every change reaches `main` through a merged PR, and history cannot be rewritten without the owner first bypassing or disabling the ruleset.
+  - The ruleset requires **no approvals and no passing checks**: anyone with push access can open and merge their own PR. `CODEOWNERS` is advisory only. A green `validate` run is still required at publish time, because `publish.sh` refuses any commit whose CI is not green.
+  - **`reviewed` therefore means "recorded in `reviews.json` on `main` by someone with push access"**, not "approved by a reviewer on the PR". The owner controls who has push access.
+  - Versions and `reviews.json` rely on `main` never being rewritten. The ruleset prevents that; as defence in depth, `publish.sh` still refuses unless the last published commit is an ancestor of the new one, and keeps the high-water refusal (deployment.md §7).
 - **`reviewed` and `reviewer` (owner decision):** the owner writes and approves public content for now, and a medical advisor may review it.
   - Each public library has an optional `reviews.json`: `[{path, sha256, by, at}]`, where `by` is `owner` or `medical` and `sha256` is the hash of the file's normalized bytes at the time of review. `phl review <repo> <library-dir> --by owner|medical --date YYYY-MM-DD` writes the entries for the current files.
-  - **Only the owner adds entries** (by convention; without branch protection this is not enforced, see above). A `medical` entry records that a named medical advisor approved those exact bytes; who approved, and when, is kept by the owner.
+  - **Only the owner adds entries** (by convention; the ruleset requires a PR but no approval, so this is not enforced, see above). A `medical` entry records that a named medical advisor approved those exact bytes; who approved, and when, is kept by the owner.
   - A library version is `reviewed: true` only if **every** file's current bytes have an entry. Any later edit changes the hash, so the library falls back to `reviewed: false` until it is reviewed again; a review can never silently cover changed text.
   - `reviewer` is `medical` if every file has a `medical` entry, otherwise `owner`.
   - The app's labels (api.md §3.1) never claim medical review unless `reviewer` is `medical`.
