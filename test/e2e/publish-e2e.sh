@@ -5,18 +5,22 @@ set -euo pipefail
 APP="$(cd "$(dirname "$0")/../.." && pwd -P)"
 export APP
 W="$(mktemp -d)"
-trap 'kill $SERVER_PID 2>/dev/null || true; rm -rf "$W"' EXIT
+trap 'kill $SERVER_PID 2>/dev/null || true; chmod -R u+w "$W" 2>/dev/null; rm -rf "$W"' EXIT
 SERVER_PID=""
 pass() { printf 'ok   %s\n' "$*"; }
 failt() { printf 'FAIL %s\n' "$*" >&2; exit 1; }
 expect_fail() { local name="$1"; shift; if "$@" >"$W/out" 2>&1; then cat "$W/out"; failt "$name (should have failed)"; else pass "$name: $(tail -n1 "$W/out")"; fi; }
 
-mkdir -p "$W/bin" "$W/root/ops" "$W/root/pub/blobs" "$W/root/pub/releases" "$W/root/state"
+mkdir -p "$W/bin" "$W/root/ops" "$W/root/pub/blobs" "$W/root/pub/releases" "$W/root/state" "$W/root/git"
 cp "$APP/test/e2e/fake-sudo.sh" "$W/bin/sudo"; cp "$APP/test/e2e/fake-curl.sh" "$W/bin/curl"; chmod +x "$W/bin/"*
 cp "$APP/ops/publish.sh" "$APP/ops/purge.sh" "$W/root/ops/"
 echo "LIB_IMAGE=example/library@sha256:$(printf '0%.0s' {1..64})" > "$W/root/publish.conf"
 echo "LIB_PUBLIC_BASE=https://api.example.invalid" >> "$W/root/publish.conf"
 export PATH="$W/bin:$PATH"
+# As on the server: ROOT, ops/ and publish.conf are not writable by the deploy user
+# (only meaningful when not running as root; CI runs as an unprivileged user).
+chmod 444 "$W/root/publish.conf"; chmod 555 "$W/root/ops" "$W/root"
+if [[ $EUID -eq 0 ]]; then echo "note: running as root, so the read-only ROOT is not enforced" >&2; fi
 
 read -r C1 C2 CB < <(node "$APP/test/e2e/make-repo.ts" "$W/src" 2)
 # Point the hard-coded GitHub URL at the local fixture repo (test only).
