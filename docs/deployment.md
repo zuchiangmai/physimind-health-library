@@ -22,7 +22,7 @@ App (browser) ──HTTPS──> Cloudflare edge ──tunnel──> cloudflared
 
 | Item | Value |
 |---|---|
-| Image | Built from this repo's `Dockerfile`: `node:24-alpine` plus `git` (the builder reads commits from a bare repo). Node runs the TypeScript sources directly (type stripping), so there is no build step. Pin the base image by digest at deploy |
+| Image | Built from this repo's `Dockerfile`: `node:24-alpine` plus `git` (the builder reads commits from a bare repo). Node runs the TypeScript sources directly (type stripping), so there is no build step. Pin the base image by digest. Published on Docker Hub as `jayden4sudo/physimind-health-library`; the `latest` tag is for discovery only. **A deployment runs and records `jayden4sudo/physimind-health-library@sha256:<digest>`, never a tag** |
 | User | Non-root, uid 1000 |
 | Root filesystem | Read-only; a `tmpfs` at `/tmp` |
 | Volumes | **Phase 1: only `pub/` mounted read-only at `/pub`** (§3). Mount the whole directory, never the `current` symlink itself: a bind mount resolves a symlink once at container start, so later switches would be invisible |
@@ -83,7 +83,7 @@ Everything lives under one root directory on the host, owned by uid 1000, mode 7
 | `state/publish.lock` | `flock` lock for publish and purge | No |
 | `git/` | Bare clone of the public repo (`main` only) | No |
 | `ops/` | `publish.sh`, `purge.sh`, copied out of the deployed image (`docker cp`), root-owned, so they change only with the image | No |
-| `publish.conf` | `LIB_IMAGE=<image@digest>` and `LIB_PUBLIC_BASE=https://<public host>`. Root-owned | No |
+| `publish.conf` | `LIB_IMAGE=jayden4sudo/physimind-health-library@sha256:<digest>` (the same digest the container runs; never a tag) and `LIB_PUBLIC_BASE=https://<public host>`. Root-owned | No |
 
 - **Everything in `pub/` is reproducible from git** (§7): versions are derived from git history, and the build is byte-identical for the same commit.
 - **Blob routing:** the blob handler accepts only a validated 64-hex hash and reads `pub/blobs/<aa>/<hash>`. No other path is ever built from request input.
