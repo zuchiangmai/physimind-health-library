@@ -1,0 +1,9 @@
+Unless a library's library.json names a different licence, the Markdown content in
+this directory is licensed under the Creative Commons Attribution 4.0 International
+licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+Public expert libraries under content/experts/ carry their own licence in their
+library.json (CC-BY-4.0 or CC-BY-NC-4.0).
+
+This licence does not cover third_party/ (WHO ICD-11 data, CC BY-ND 3.0 IGO) or the
+code of this repository (MIT, see /LICENSE).

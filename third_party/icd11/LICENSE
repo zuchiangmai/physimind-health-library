@@ -1,0 +1,11 @@
+The ICD-11 data in this directory (codes, WHO titles in English and Chinese, and
+WHO URIs) is copied verbatim from WHO's official ICD-11 MMS Simple Tabulation
+files for the release named in icd11.json.
+
+It is licensed by the World Health Organization under the Creative Commons
+Attribution-NoDerivatives 3.0 IGO licence (CC BY-ND 3.0 IGO):
+https://creativecommons.org/licenses/by-nd/3.0/igo/legalcode
+See also https://icd.who.int/en/docs/icd11-license.pdf
+
+This directory is NOT covered by the repository's MIT licence or by content/LICENSE.
+Do not edit, translate or convert any WHO title. Add rows only with `phl icd11 add`.
