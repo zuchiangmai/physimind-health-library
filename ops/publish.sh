@@ -12,6 +12,10 @@
 #   state/publish.log           append-only publish log
 #   git/                        bare clone of the public repo (main only)
 #   publish.conf                LIB_IMAGE=<image@digest>   (root-owned, written at deploy)
+#   state/stage.*               temporary build output, removed on exit
+#
+# ROOT itself, ops/ and publish.conf are root-owned and not writable by the deploy user;
+# the script writes only under pub/, state/ and git/.
 #
 # Host requirements: bash, git, curl, coreutils, flock, and `sudo -n docker run` only.
 # Everything that parses JSON or Markdown runs inside the deployed image with --network none.
@@ -70,8 +74,8 @@ grep -qxF "$COMMIT" <<<"$FIRST_PARENTS" \
   || die "commit $COMMIT is not on main's first-parent history (a commit inside a merged branch?)"
 
 # 2b. History must never have been rewritten: the last published commit must be an
-#     ancestor of (or equal to) the new one. main is not branch-protected, so this is
-#     what detects a force-push. The bare cache keeps the old objects, so the check works
+#     ancestor of (or equal to) the new one. main's ruleset already blocks force-pushes;
+#     this is defence in depth (e.g. if the ruleset is bypassed or disabled). The bare cache keeps the old objects, so the check works
 #     even after the old history vanished from GitHub.
 if [[ -f "$STATE/versions.json" ]]; then
   PREV="$(sed -n 's/^{"commit":"\([0-9a-f]\{40\}\)".*$/\1/p' "$STATE/versions.json")"
@@ -88,7 +92,7 @@ CI_JSON="$(curl -fsS --proto '=https' --max-time 20 -H 'Accept: application/vnd.
 printf '%s' "$CI_JSON" | run_image -i "$IMAGE" node /app/src/cli.ts ci-check --require "$REQUIRED_CHECK" || die "CI is not green for $COMMIT"
 
 # 4. Build offline with the deployed image's builder. Content is read from git as data.
-STAGE="$(mktemp -d "$ROOT/stage.XXXXXX")"
+STAGE="$(mktemp -d "$STATE/stage.XXXXXX")"   # ROOT is root-owned; state/ belongs to the deploy user
 trap 'rm -rf "$STAGE"' EXIT
 STATE_ARGS=()
 if [[ -f "$STATE/versions.json" ]]; then
