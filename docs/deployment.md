@@ -1,6 +1,6 @@
 # Deployment
 
-Status: **v0.6 (2026-12-09), matches the phase-1 implementation**, aligned with the backend operator's proxy and deployment plan. Host-specific values are placeholders here (`<api-host>`, `<admin-host>`, `<lib-port>`, `<admin-port>`, `<backend-port>`); the real ones live in the operator's private runbook.
+Status: **v0.6.1 (2026-12-09), matches the phase-1 implementation**, aligned with the backend operator's proxy and deployment plan. Host-specific values are placeholders here (`<api-host>`, `<admin-host>`, `<lib-port>`, `<admin-port>`, `<backend-port>`); the real ones live in the operator's private runbook.
 
 **Nothing here is executed without the owner's explicit order**, given in person at deploy time.
 
@@ -22,7 +22,7 @@ App (browser) ──HTTPS──> Cloudflare edge ──tunnel──> cloudflared
 
 | Item | Value |
 |---|---|
-| Image | Built from this repo's `Dockerfile`: `node:24-alpine` plus `git` (the builder reads commits from a bare repo). Node runs the TypeScript sources directly (type stripping), so there is no build step. Pin the base image by digest at deploy |
+| Image | Built from this repo's `Dockerfile`: `node:24-alpine` plus `git` (the builder reads commits from a bare repo). Node runs the TypeScript sources directly (type stripping), so there is no build step. Pin the base image by digest. Published on Docker Hub as `jayden4sudo/physimind-health-library`; the `latest` tag is for discovery only. **A deployment runs and records `jayden4sudo/physimind-health-library@sha256:<digest>`, never a tag** |
 | User | Non-root, uid 1000 |
 | Root filesystem | Read-only; a `tmpfs` at `/tmp` |
 | Volumes | **Phase 1: only `pub/` mounted read-only at `/pub`** (§3). Mount the whole directory, never the `current` symlink itself: a bind mount resolves a symlink once at container start, so later switches would be invisible |
@@ -83,7 +83,7 @@ Everything lives under one root directory on the host, owned by uid 1000, mode 7
 | `state/publish.lock` | `flock` lock for publish and purge | No |
 | `git/` | Bare clone of the public repo (`main` only) | No |
 | `ops/` | `publish.sh`, `purge.sh`, copied out of the deployed image (`docker cp`), root-owned, so they change only with the image | No |
-| `publish.conf` | `LIB_IMAGE=<image@digest>` and `LIB_PUBLIC_BASE=https://<public host>`. Root-owned | No |
+| `publish.conf` | `LIB_IMAGE=jayden4sudo/physimind-health-library@sha256:<digest>` (the same digest the container runs; never a tag) and `LIB_PUBLIC_BASE=https://<public host>`. Root-owned | No |
 
 - **Everything in `pub/` is reproducible from git** (§7): versions are derived from git history, and the build is byte-identical for the same commit.
 - **Blob routing:** the blob handler accepts only a validated 64-hex hash and reads `pub/blobs/<aa>/<hash>`. No other path is ever built from request input.
@@ -116,7 +116,7 @@ This follows the owner's decision and the backend operator's checklist.
 - **Why that is safe:** everything served is reproducible from the public git repository. A lost server is rebuilt by running `publish.sh` on the current `main` commit. The versions come out identical because they are derived from git, so clients keep updating normally.
   - `state/versions.json` is only a guard. If it is lost, the next publish recreates it.
   - The publish log is history only.
-- **What must hold:** `main` is never force-pushed or rewritten. Branch protection is **not** enabled (owner decision), so `publish.sh` detects a rewrite and refuses (§7).
+- **What must hold:** `main` is never force-pushed or rewritten. This is enforced by a repository ruleset (owner decision, 2026-12-09): every change needs a pull request (no approvals required), and force-pushes and deleting `main` are blocked; `publish.sh` also detects a rewrite and refuses (§7).
 - **App-side backup** is the app's concern, not this service's.
 - **Later phase:** authorized expert content and invite-code hashes exist only on the server. Server backups return then, encrypted with `age` **inside the image**, not as a host package. Off-site backup stays out of scope (owner decision); until it is decided, a rebuilt instance keeps `/open` at `503` until experts have reissued their links.
 
@@ -160,7 +160,7 @@ Phase 1 has no admin listener, no Cloudflare Access application, no admin token 
 1. **Check the argument** before anything else sees it: exactly 40 lowercase hex characters. Take the `flock`.
 2. **Fetch** `main` into the bare cache with a fixed refspec: read-only, no credentials, https only, no tags or submodules.
 3. **Ancestry:** the commit must be on **`main`'s first-parent history** (`git rev-list --first-parent origin/main`). Fork-only and unmerged commits fail here, and so do commits inside a merged PR branch: they were never `main`'s state, and their version count would follow the branch.
-   - **Rewrite check:** the last published commit (recorded in `state/versions.json`) must be an ancestor of, or equal to, the new commit. `main` has no branch protection, so this is what catches a force push. The bare cache keeps the old objects, so the check still works after the old history has vanished from GitHub. It also refuses publishing an older commit.
+   - **Rewrite check:** the last published commit (recorded in `state/versions.json`) must be an ancestor of, or equal to, the new commit. The `main` ruleset already blocks force-pushes; this check is defence in depth, for example if the ruleset is bypassed or disabled. The bare cache keeps the old objects, so the check still works after the old history has vanished from GitHub. It also refuses publishing an older commit.
 4. **CI:** fetch the commit's check runs from the public GitHub API (no credentials). The image's `phl ci-check` requires every run completed and successful, including `validate`. **Unknown, pending, rate-limited or failed all mean refuse.**
 5. **Build** with the deployed image's builder, offline (`--network none`), reading the commit from the bare repo **as data**; no code from the repo is executed. All validator rules apply. Warnings refuse the build unless `--accept-warnings` is given, and the log records which.
    - **Versions are derived from git:** a library's version is the number of first-parent commits on `main` up to this commit that touched its inputs (its directory, `content/public/topics.json` for public libraries, and `third_party/`). `published` and `source.commit` come from the last such commit.
@@ -173,9 +173,9 @@ Phase 1 has no admin listener, no Cloudflare Access application, no admin token 
 
 **Rules:**
 
-- **Only fast-forward changes to `main`:** merge PRs on GitHub, or rebase before pushing. A local `git pull` that creates a merge commit and is then pushed swaps `main`'s first parent onto the local branch. Version counting then follows that branch, and publishing **refuses** (fails closed) until it is fixed with the forward-fix procedure below.
+- **All changes to `main` go through a PR** (enforced by the ruleset). Any of GitHub's merge, squash or rebase buttons keeps `main`'s first-parent history, which version counting relies on.
 - **Rollback** is a revert commit on `main`, published like any other. Publishing an older commit is refused by the guard, because its versions are lower and clients would ignore them. Pointing `current` back by hand is not allowed.
-- **If `main` was rewritten** (the rewrite check refuses): fix it with a **forward commit** and never publish around it. On a clone, check out the last published commit, merge the current `main` into it (so the last published commit is the **first** parent and version counting continues), and push the result to `main`. That push is a normal fast-forward. Then publish the merge commit. The high-water check still refuses if any library's version would go down.
+- **If `main` was rewritten** (the rewrite check refuses): fix it with a **forward commit** and never publish around it. On a clone, check out the last published commit, merge the current `main` into it (so the last published commit is the **first** parent and version counting continues), and push the result to `main` as a fast-forward. This needs the owner to bypass or briefly disable the ruleset for that one push: merging it through a PR would make the rewritten `main` the first parent again, and publishing would keep refusing. Then publish the merge commit. The high-water check still refuses if any library's version would go down.
 - **Rebuilding a lost server:** create the directories and run `publish.sh` on the current `main` commit. The output is identical to what was served.
 - **Related tools:**
   - `phl link <pack> [--svg <file>]` prints a share link and writes an SVG QR code;

@@ -33,6 +33,10 @@ Adding an ICD-11 code: download WHO's official Simple Tabulation files for the p
 node src/cli.ts icd11 add FA25 --en SimpleTabulation-ICD-11-MMS-en.txt --zh SimpleTabulation-ICD-11-MMS-zh.txt
 ```
 
+## Container image
+
+The published image is [`jayden4sudo/physimind-health-library`](https://hub.docker.com/r/jayden4sudo/physimind-health-library) on Docker Hub, built from this repo's `Dockerfile`. The `latest` tag is only for discovery. A deployment always pins the image by digest (`jayden4sudo/physimind-health-library@sha256:…`), and that same `image@digest` goes in `publish.conf` as `LIB_IMAGE`. See [docs/deployment.md](docs/deployment.md).
+
 ## Contributing content
 
 Changes to `content/` go through pull requests and must pass `validate`. Read [docs/content-spec.md](docs/content-spec.md) and use the templates in `content/templates/`. Never commit personal health data, signed expert agreements, secrets or invite codes: this repository is public.
