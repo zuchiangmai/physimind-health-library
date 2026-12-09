@@ -1,0 +1,4 @@
+# Every change needs the owner's review. reviews.json records review approvals,
+# so it must never be changed without the owner.
+*                 @zuchiangmai
+**/reviews.json   @zuchiangmai

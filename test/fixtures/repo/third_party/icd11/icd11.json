@@ -1,0 +1,101 @@
+{
+  "release": "2026-01",
+  "chapters": [
+    {
+      "id": "05",
+      "uri": "http://id.who.int/icd/release/11/mms/21500692",
+      "who": {
+        "en": "Endocrine, nutritional or metabolic diseases",
+        "zh": "内分泌、营养或代谢疾病"
+      }
+    },
+    {
+      "id": "15",
+      "uri": "http://id.who.int/icd/release/11/mms/1473673350",
+      "who": {
+        "en": "Diseases of the musculoskeletal system or connective tissue",
+        "zh": "肌肉骨骼系统或结缔组织疾病"
+      }
+    },
+    {
+      "id": "21",
+      "uri": "http://id.who.int/icd/release/11/mms/1843895818",
+      "who": {
+        "en": "Symptoms, signs or clinical findings, not elsewhere classified",
+        "zh": "症状、体征或临床所见，不可归类在他处者"
+      }
+    },
+    {
+      "id": "22",
+      "uri": "http://id.who.int/icd/release/11/mms/435227771",
+      "who": {
+        "en": "Injury, poisoning or certain other consequences of external causes",
+        "zh": "损伤、中毒或外因的某些其他后果"
+      }
+    },
+    {
+      "id": "24",
+      "uri": "http://id.who.int/icd/release/11/mms/1249056269",
+      "who": {
+        "en": "Factors influencing health status or contact with health services",
+        "zh": "影响健康状态或与保健机构接触的因素"
+      }
+    }
+  ],
+  "codes": [
+    {
+      "code": "5A11",
+      "chapter": "05",
+      "uri": "http://id.who.int/icd/release/11/mms/119724091",
+      "who": {
+        "en": "Type 2 diabetes mellitus",
+        "zh": "2型糖尿病"
+      }
+    },
+    {
+      "code": "FA25",
+      "chapter": "15",
+      "uri": "http://id.who.int/icd/release/11/mms/395622227",
+      "who": {
+        "en": "Gout",
+        "zh": "痛风"
+      }
+    },
+    {
+      "code": "ME84.2",
+      "chapter": "21",
+      "uri": "http://id.who.int/icd/release/11/mms/1815305992",
+      "who": {
+        "en": "Low back pain",
+        "zh": "下背部疼痛"
+      }
+    },
+    {
+      "code": "NA23.4",
+      "chapter": "22",
+      "uri": "http://id.who.int/icd/release/11/mms/1817741506",
+      "who": {
+        "en": "Strain or sprain of cervical spine",
+        "zh": "颈椎劳损或扭伤"
+      }
+    },
+    {
+      "code": "NE60",
+      "chapter": "22",
+      "uri": "http://id.who.int/icd/release/11/mms/1868408442",
+      "who": {
+        "en": "Harmful effects of drugs, medicaments or biological substances, not elsewhere classified",
+        "zh": "药物、药剂或生物制品的有害效应，不可归类在他处者"
+      }
+    },
+    {
+      "code": "QA00",
+      "chapter": "24",
+      "uri": "http://id.who.int/icd/release/11/mms/1865167886",
+      "who": {
+        "en": "General examination or investigation of persons without complaint or reported diagnosis",
+        "zh": "无主诉或诊断报告的人接受的一般性检查或调查"
+      }
+    }
+  ]
+}

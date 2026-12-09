@@ -1,0 +1,30 @@
+{
+  "name": "physimind-health-library",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Knowledge-library builder, validator and public API for PhysiMind",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "phl": "src/cli.ts"
+  },
+  "scripts": {
+    "start": "node src/server/main.ts",
+    "test": "node --test 'test/**/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "validate": "node src/cli.ts validate ."
+  },
+  "dependencies": {
+    "mdast-util-from-markdown": "2.1.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@types/mdast": "4.0.4",
+    "@types/node": "24.19.4",
+    "@types/qrcode": "1.5.6",
+    "typescript": "7.0.2"
+  }
+}
