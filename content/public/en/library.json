@@ -1,0 +1,14 @@
+{
+  "id": "public.en",
+  "kind": "public",
+  "access": "public",
+  "title": "Common Conditions",
+  "description": "Plain-language references for common conditions.",
+  "publisher": { "name": "PhysiMind Team", "role": "team" },
+  "lang": "en",
+  "license": "CC-BY-4.0",
+  "attribution": "PhysiMind Team, CC BY 4.0",
+  "topics": [
+    { "id": "type-2-diabetes", "icd11": "5A11", "metrics": ["4548-4", "1558-6"] }
+  ]
+}

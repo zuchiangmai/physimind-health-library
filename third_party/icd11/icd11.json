@@ -1,5 +1,24 @@
 {
   "release": "2026-01",
-  "chapters": [],
-  "codes": []
+  "chapters": [
+    {
+      "id": "05",
+      "uri": "http://id.who.int/icd/release/11/mms/21500692",
+      "who": {
+        "en": "Endocrine, nutritional or metabolic diseases",
+        "zh": "内分泌、营养或代谢疾病"
+      }
+    }
+  ],
+  "codes": [
+    {
+      "code": "5A11",
+      "chapter": "05",
+      "uri": "http://id.who.int/icd/release/11/mms/119724091",
+      "who": {
+        "en": "Type 2 diabetes mellitus",
+        "zh": "2型糖尿病"
+      }
+    }
+  ]
 }
