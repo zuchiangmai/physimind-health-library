@@ -29,6 +29,15 @@
       }
     },
     {
+      "code": "5A40",
+      "chapter": "05",
+      "uri": "http://id.who.int/icd/release/11/mms/1583355636",
+      "who": {
+        "en": "Intermediate hyperglycaemia",
+        "zh": "中间型高血糖"
+      }
+    },
+    {
       "code": "5C80",
       "chapter": "05",
       "uri": "http://id.who.int/icd/release/11/mms/2023062398",
