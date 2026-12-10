@@ -1,6 +1,6 @@
 # Content Layout, Frontmatter and Validation
 
-Status: **v0.5.1 (2026-12-09)**. Implemented in `src/core/` (`phl validate`, and the builder used by `publish.sh`).
+Status: **v0.5.2 (2026-12-10)**. Implemented in `src/core/` (`phl validate`, and the builder used by `publish.sh`).
 
 Experts' content is not reviewed. This means **the validator is the only gate**:
 
@@ -68,6 +68,13 @@ content/
   - To withdraw a file, a PR deletes it and adds an entry to `withdrawn.json` with the sha256 of the published bytes, the path, the reason and the date.
   - The builder copies the list into the manifest and `/index`, and refuses any library whose files include a withdrawn hash.
   - Withdrawing a whole library sets `"status": "withdrawn", "withdrawnAt": "YYYY-MM-DD", "reason": "…"` in `library.json`.
+  - **A withdrawal alone does not make the old bytes unreachable.** Old blobs stay on the server so clients mid-update don't break, and Cloudflare caches `/b/<sha256>` for up to 1 day. For a **copyright claim or a dangerous medical error**, also purge (package-format.md §6), in this order:
+    1. publish the withdrawal;
+    2. the operator runs `ops/purge.sh <sha256>` (this needs its own owner order; it is not covered by the publish authorization). The server then answers `410 gone`;
+    3. the owner purges the printed URLs in the Cloudflare dashboard (purge by URL). Until then the edge may serve the old bytes for up to 1 day;
+    4. remove any GitHub release export that contains the file.
+
+    Copies already downloaded to devices, and the git history, cannot be recalled.
 - **`main` is protected by a repository ruleset (owner decision, 2026-12-09): every change needs a pull request (no approvals required), and force-pushes and deleting `main` are blocked.** Consequences:
   - Every change reaches `main` through a merged PR, and history cannot be rewritten without the owner first bypassing or disabling the ruleset.
   - The ruleset requires **no approvals and no passing checks**: anyone with push access can open and merge their own PR. `CODEOWNERS` is advisory only. A green `validate` run is still required at publish time, because `publish.sh` refuses any commit whose CI is not green.
