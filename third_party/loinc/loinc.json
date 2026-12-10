@@ -32,8 +32,23 @@
       "status": "ACTIVE"
     },
     {
+      "code": "29463-7",
+      "name": "Body weight",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "39156-5",
+      "name": "Body mass index (BMI) [Ratio]",
+      "status": "ACTIVE"
+    },
+    {
       "code": "4548-4",
       "name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "8280-0",
+      "name": "Waist Circumference at umbilicus by Tape measure",
       "status": "ACTIVE"
     },
     {

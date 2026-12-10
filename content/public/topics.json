@@ -59,5 +59,22 @@
         "糖调节受损"
       ]
     }
+  },
+  "obesity": {
+    "en": "Obesity",
+    "zh-Hans": "肥胖症",
+    "aka": {
+      "en": [
+        "Overweight",
+        "Excess weight",
+        "Central obesity"
+      ],
+      "zh-Hans": [
+        "肥胖",
+        "超重",
+        "中心性肥胖",
+        "腹型肥胖"
+      ]
+    }
   }
 }
