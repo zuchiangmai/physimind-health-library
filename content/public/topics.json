@@ -26,5 +26,21 @@
         "血压高"
       ]
     }
+  },
+  "high-cholesterol": {
+    "en": "High cholesterol",
+    "zh-Hans": "血脂异常",
+    "aka": {
+      "en": [
+        "Hyperlipidaemia",
+        "Dyslipidaemia",
+        "High blood fats"
+      ],
+      "zh-Hans": [
+        "高血脂",
+        "高脂血症",
+        "高胆固醇"
+      ]
+    }
   }
 }
