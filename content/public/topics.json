@@ -92,5 +92,23 @@
         "尿酸高"
       ]
     }
+  },
+  "hypothyroidism": {
+    "en": "Underactive thyroid",
+    "zh-Hans": "甲状腺功能减退症",
+    "aka": {
+      "en": [
+        "Hypothyroidism",
+        "Low thyroid",
+        "Hashimoto's thyroiditis",
+        "Subclinical hypothyroidism"
+      ],
+      "zh-Hans": [
+        "甲减",
+        "甲状腺功能低下",
+        "桥本甲状腺炎",
+        "亚临床甲减"
+      ]
+    }
   }
 }
