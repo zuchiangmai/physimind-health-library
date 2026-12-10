@@ -1,1 +1,7 @@
-{}
+{
+  "type-2-diabetes": {
+    "en": "Type 2 diabetes",
+    "zh-Hans": "2 型糖尿病",
+    "aka": { "en": ["Type 2 diabetes mellitus", "T2D"], "zh-Hans": ["2型糖尿病", "二型糖尿病"] }
+  }
+}

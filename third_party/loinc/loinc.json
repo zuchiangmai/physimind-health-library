@@ -1,4 +1,15 @@
 {
   "version": "2.83",
-  "codes": []
+  "codes": [
+    {
+      "code": "1558-6",
+      "name": "Fasting glucose [Mass/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "4548-4",
+      "name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "status": "ACTIVE"
+    }
+  ]
 }
