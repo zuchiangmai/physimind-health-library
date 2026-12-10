@@ -10,6 +10,16 @@
       "code": "4548-4",
       "name": "Hemoglobin A1c/Hemoglobin.total in Blood",
       "status": "ACTIVE"
+    },
+    {
+      "code": "8462-4",
+      "name": "Diastolic blood pressure",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "8480-6",
+      "name": "Systolic blood pressure",
+      "status": "ACTIVE"
     }
   ]
 }

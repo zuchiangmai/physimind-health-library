@@ -4,11 +4,29 @@
   "access": "public",
   "title": "常见疾病",
   "description": "常见疾病的通俗参考资料。",
-  "publisher": { "name": "PhysiMind Team", "role": "team" },
+  "publisher": {
+    "name": "PhysiMind Team",
+    "role": "team"
+  },
   "lang": "zh-Hans",
   "license": "CC-BY-4.0",
   "attribution": "PhysiMind Team, CC BY 4.0",
   "topics": [
-    { "id": "type-2-diabetes", "icd11": "5A11", "metrics": ["4548-4", "1558-6"] }
+    {
+      "id": "type-2-diabetes",
+      "icd11": "5A11",
+      "metrics": [
+        "4548-4",
+        "1558-6"
+      ]
+    },
+    {
+      "id": "hypertension",
+      "icd11": "BA00",
+      "metrics": [
+        "8480-6",
+        "8462-4"
+      ]
+    }
   ]
 }
