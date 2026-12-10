@@ -8,6 +8,14 @@
         "en": "Endocrine, nutritional or metabolic diseases",
         "zh": "内分泌、营养或代谢疾病"
       }
+    },
+    {
+      "id": "11",
+      "uri": "http://id.who.int/icd/release/11/mms/426429380",
+      "who": {
+        "en": "Diseases of the circulatory system",
+        "zh": "循环系统疾病"
+      }
     }
   ],
   "codes": [
@@ -18,6 +26,15 @@
       "who": {
         "en": "Type 2 diabetes mellitus",
         "zh": "2型糖尿病"
+      }
+    },
+    {
+      "code": "BA00",
+      "chapter": "11",
+      "uri": "http://id.who.int/icd/release/11/mms/761947693",
+      "who": {
+        "en": "Essential hypertension",
+        "zh": "原发性高血压"
       }
     }
   ]
