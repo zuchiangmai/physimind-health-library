@@ -20,7 +20,11 @@ export PATH="$W/bin:$PATH"
 # As on the server: ROOT, ops/ and publish.conf are not writable by the deploy user
 # (only meaningful when not running as root; CI runs as an unprivileged user).
 chmod 444 "$W/root/publish.conf"; chmod 555 "$W/root/ops" "$W/root"
-if [[ $EUID -eq 0 ]]; then echo "note: running as root, so the read-only ROOT is not enforced" >&2; fi
+if [[ $EUID -eq 0 ]]; then
+  # CI must exercise the production permissions; a root runner would hide that class of bug.
+  [[ -z "${GITHUB_ACTIONS:-}" ]] || failt "the e2e must run unprivileged in CI"
+  echo "note: running as root, so the read-only ROOT is not enforced" >&2
+fi
 
 read -r C1 C2 CB < <(node "$APP/test/e2e/make-repo.ts" "$W/src" 2)
 # Point the hard-coded GitHub URL at the local fixture repo (test only).

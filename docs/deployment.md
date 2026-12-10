@@ -1,6 +1,6 @@
 # Deployment
 
-Status: **v0.6.1 (2026-12-09), matches the phase-1 implementation**, aligned with the backend operator's proxy and deployment plan. Host-specific values are placeholders here (`<api-host>`, `<admin-host>`, `<lib-port>`, `<admin-port>`, `<backend-port>`); the real ones live in the operator's private runbook.
+Status: **v0.6.2 (2026-12-10), matches the phase-1 implementation**, aligned with the backend operator's proxy and deployment plan. Host-specific values are placeholders here (`<api-host>`, `<admin-host>`, `<lib-port>`, `<admin-port>`, `<backend-port>`); the real ones live in the operator's private runbook.
 
 **Nothing here is executed without the owner's explicit order**, given in person at deploy time.
 
@@ -182,3 +182,17 @@ Phase 1 has no admin listener, no Cloudflare Access application, no admin token 
   - `ops/purge.sh <file sha256>` implements package-format.md §6: it refuses unless the current catalog already lists the hash in `withdrawnFiles`, removes every bundle and manifest that contains the file, adds them to `pub/purged`, and prints the URLs for the owner's Cloudflare purge.
 - **Egress:** the library's compose network gets a `DOCKER-USER` rule that allows only established connections, so the service cannot open outbound connections.
 - **Monitoring:** **no alerting for now** (owner decision). `/ping` reports `intact`, and the hourly log line includes `err5xx` and `noip`, so someone checking by hand can see problems.
+
+### 7.1 Published images
+
+The image is built from a `main` commit with green CI, for `linux/amd64` (the server is x86_64), and pushed to Docker Hub as `jayden4sudo/physimind-health-library` with two tags: `latest` and `sha-<first 12 hex of the commit>`. The image also carries the labels `org.opencontainers.image.revision=<commit>` and `org.opencontainers.image.source`.
+
+| Date | Commit (`main`) | Tag | Digest | Notes |
+|---|---|---|---|---|
+| 2026-12-09 | `515eea5f2251e5a10210e8c4912ed0ad8728af01` | `sha-515eea5f2251` | `sha256:8ff3de0df88fb62d063f970328336ce2196b1c38e526f3d2bcd0e7252f7f44d7` | First image. `publish.sh` stages under the root-owned root, so publishing fails; superseded |
+| 2026-12-09 | `5b92d3766285b73700bb09a2391ae43d0b6820d8` | `sha-5b92d3766285`, `latest` | `sha256:fcf8a31e143666523c831db843f99eefd6129f3f604b71180f4ee3338146537c` | Stage directory under `state/` |
+
+**Provenance limits (phase 1):**
+- These images were built and pushed from the owner's workstation, not by CI. The labels and this table record which commit each digest came from, but nobody else can verify that independently, and the build is not byte-reproducible (base image layers and package installs change over time).
+- **Recommended next step:** build and push from a GitHub Actions workflow on `main` (credentials stored as repository secrets by the owner), with build provenance attestations. The digest is then tied to the commit and the workflow run by GitHub, not by this table.
+- The image is public, under a personal Docker Hub account. It contains only this public repository's code; the owner decides whether it should move to an organization account.
