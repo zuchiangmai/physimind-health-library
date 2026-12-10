@@ -76,5 +76,21 @@
         "腹型肥胖"
       ]
     }
+  },
+  "gout": {
+    "en": "Gout",
+    "zh-Hans": "痛风",
+    "aka": {
+      "en": [
+        "Gouty arthritis",
+        "High uric acid",
+        "Hyperuricaemia"
+      ],
+      "zh-Hans": [
+        "痛风性关节炎",
+        "高尿酸血症",
+        "尿酸高"
+      ]
+    }
   }
 }

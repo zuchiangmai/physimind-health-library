@@ -7,6 +7,11 @@
       "status": "ACTIVE"
     },
     {
+      "code": "14933-6",
+      "name": "Urate [Moles/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
       "code": "1518-0",
       "name": "Glucose [Mass/volume] in Serum or Plasma --2 hours post 75 g glucose PO",
       "status": "ACTIVE"
@@ -34,6 +39,11 @@
     {
       "code": "29463-7",
       "name": "Body weight",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "3084-1",
+      "name": "Urate [Mass/volume] in Serum or Plasma",
       "status": "ACTIVE"
     },
     {

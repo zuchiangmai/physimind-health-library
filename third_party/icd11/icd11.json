@@ -16,6 +16,14 @@
         "en": "Diseases of the circulatory system",
         "zh": "循环系统疾病"
       }
+    },
+    {
+      "id": "15",
+      "uri": "http://id.who.int/icd/release/11/mms/1473673350",
+      "who": {
+        "en": "Diseases of the musculoskeletal system or connective tissue",
+        "zh": "肌肉骨骼系统或结缔组织疾病"
+      }
     }
   ],
   "codes": [
@@ -62,6 +70,15 @@
       "who": {
         "en": "Essential hypertension",
         "zh": "原发性高血压"
+      }
+    },
+    {
+      "code": "FA25",
+      "chapter": "15",
+      "uri": "http://id.who.int/icd/release/11/mms/395622227",
+      "who": {
+        "en": "Gout",
+        "zh": "痛风"
       }
     }
   ]
