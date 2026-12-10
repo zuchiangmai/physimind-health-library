@@ -42,5 +42,22 @@
         "高胆固醇"
       ]
     }
+  },
+  "prediabetes": {
+    "en": "Prediabetes",
+    "zh-Hans": "糖尿病前期",
+    "aka": {
+      "en": [
+        "Intermediate hyperglycaemia",
+        "Impaired fasting glucose",
+        "Impaired glucose tolerance"
+      ],
+      "zh-Hans": [
+        "中间型高血糖",
+        "空腹血糖受损",
+        "糖耐量减低",
+        "糖调节受损"
+      ]
+    }
   }
 }

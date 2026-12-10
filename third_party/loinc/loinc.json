@@ -7,6 +7,11 @@
       "status": "ACTIVE"
     },
     {
+      "code": "1518-0",
+      "name": "Glucose [Mass/volume] in Serum or Plasma --2 hours post 75 g glucose PO",
+      "status": "ACTIVE"
+    },
+    {
       "code": "1558-6",
       "name": "Fasting glucose [Mass/volume] in Serum or Plasma",
       "status": "ACTIVE"
