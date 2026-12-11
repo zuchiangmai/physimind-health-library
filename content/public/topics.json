@@ -233,5 +233,26 @@
         "慢阻肺急性加重"
       ]
     }
+  },
+  "gerd": {
+    "en": "Acid reflux and GORD",
+    "zh-Hans": "胃食管反流病",
+    "aka": {
+      "en": [
+        "Gastro-oesophageal reflux disease",
+        "GERD",
+        "GORD",
+        "Heartburn",
+        "Acid reflux",
+        "Reflux oesophagitis"
+      ],
+      "zh-Hans": [
+        "反流",
+        "烧心",
+        "反酸",
+        "胃食管反流",
+        "反流性食管炎"
+      ]
+    }
   }
 }
