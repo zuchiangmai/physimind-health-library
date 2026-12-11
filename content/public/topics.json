@@ -314,5 +314,47 @@
         "持续性房颤"
       ]
     }
+  },
+  "heart-failure": {
+    "en": "Heart failure",
+    "zh-Hans": "心力衰竭",
+    "aka": {
+      "en": [
+        "Chronic heart failure",
+        "Congestive heart failure",
+        "HFrEF",
+        "HFpEF",
+        "Weak heart",
+        "Fluid build-up"
+      ],
+      "zh-Hans": [
+        "心衰",
+        "慢性心力衰竭",
+        "充血性心力衰竭",
+        "射血分数降低的心衰",
+        "射血分数保留的心衰"
+      ]
+    }
+  },
+  "coronary-heart-disease": {
+    "en": "Coronary heart disease",
+    "zh-Hans": "冠心病",
+    "aka": {
+      "en": [
+        "Stable angina",
+        "Angina",
+        "Chronic coronary syndrome",
+        "Coronary artery disease",
+        "Ischaemic heart disease",
+        "Chest pain on exertion"
+      ],
+      "zh-Hans": [
+        "冠状动脉粥样硬化性心脏病",
+        "稳定型心绞痛",
+        "心绞痛",
+        "慢性冠脉综合征",
+        "缺血性心脏病"
+      ]
+    }
   }
 }
