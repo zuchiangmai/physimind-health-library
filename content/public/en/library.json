@@ -143,6 +143,11 @@
         "2276-4",
         "2502-3"
       ]
+    },
+    {
+      "id": "knee-osteoarthritis",
+      "icd11": "FA01",
+      "metrics": []
     }
   ]
 }

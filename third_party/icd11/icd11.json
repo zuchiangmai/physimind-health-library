@@ -168,6 +168,15 @@
       }
     },
     {
+      "code": "FA01",
+      "chapter": "15",
+      "uri": "http://id.who.int/icd/release/11/mms/1685726407",
+      "who": {
+        "en": "Osteoarthritis of knee",
+        "zh": "膝关节骨关节炎"
+      }
+    },
+    {
       "code": "FA25",
       "chapter": "15",
       "uri": "http://id.who.int/icd/release/11/mms/395622227",
