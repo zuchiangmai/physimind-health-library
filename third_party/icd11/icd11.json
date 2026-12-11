@@ -2,6 +2,14 @@
   "release": "2026-01",
   "chapters": [
     {
+      "id": "03",
+      "uri": "http://id.who.int/icd/release/11/mms/1766440644",
+      "who": {
+        "en": "Diseases of the blood or blood-forming organs",
+        "zh": "血液或造血器官疾病"
+      }
+    },
+    {
       "id": "05",
       "uri": "http://id.who.int/icd/release/11/mms/21500692",
       "who": {
@@ -51,6 +59,15 @@
     }
   ],
   "codes": [
+    {
+      "code": "3A00",
+      "chapter": "03",
+      "uri": "http://id.who.int/icd/release/11/mms/1577750667",
+      "who": {
+        "en": "Iron deficiency anaemia",
+        "zh": "缺铁性贫血"
+      }
+    },
     {
       "code": "5A00",
       "chapter": "05",

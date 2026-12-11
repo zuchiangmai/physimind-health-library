@@ -254,5 +254,26 @@
         "反流性食管炎"
       ]
     }
+  },
+  "iron-deficiency-anaemia": {
+    "en": "Iron deficiency anaemia",
+    "zh-Hans": "缺铁性贫血",
+    "aka": {
+      "en": [
+        "Iron deficiency anemia",
+        "Anaemia",
+        "Anemia",
+        "Low iron",
+        "Low ferritin",
+        "Iron deficiency"
+      ],
+      "zh-Hans": [
+        "贫血",
+        "缺铁",
+        "铁缺乏",
+        "铁蛋白低",
+        "血红蛋白低"
+      ]
+    }
   }
 }
