@@ -122,6 +122,11 @@
       "status": "ACTIVE"
     },
     {
+      "code": "33762-6",
+      "name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
       "code": "38264-8",
       "name": "DXA Hip [T-score] Bone density",
       "status": "ACTIVE"

@@ -314,5 +314,26 @@
         "持续性房颤"
       ]
     }
+  },
+  "heart-failure": {
+    "en": "Heart failure",
+    "zh-Hans": "心力衰竭",
+    "aka": {
+      "en": [
+        "Chronic heart failure",
+        "Congestive heart failure",
+        "HFrEF",
+        "HFpEF",
+        "Weak heart",
+        "Fluid build-up"
+      ],
+      "zh-Hans": [
+        "心衰",
+        "慢性心力衰竭",
+        "充血性心力衰竭",
+        "射血分数降低的心衰",
+        "射血分数保留的心衰"
+      ]
+    }
   }
 }
