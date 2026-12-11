@@ -32,6 +32,14 @@
         "en": "Diseases of the musculoskeletal system or connective tissue",
         "zh": "肌肉骨骼系统或结缔组织疾病"
       }
+    },
+    {
+      "id": "16",
+      "uri": "http://id.who.int/icd/release/11/mms/30659757",
+      "who": {
+        "en": "Diseases of the genitourinary system",
+        "zh": "泌尿生殖系统疾病"
+      }
     }
   ],
   "codes": [
@@ -114,6 +122,15 @@
       "who": {
         "en": "Gout",
         "zh": "痛风"
+      }
+    },
+    {
+      "code": "GB61",
+      "chapter": "16",
+      "uri": "http://id.who.int/icd/release/11/mms/412389819",
+      "who": {
+        "en": "Chronic kidney disease",
+        "zh": "慢性肾脏病"
       }
     }
   ]
