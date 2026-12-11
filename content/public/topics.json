@@ -174,5 +174,26 @@
         "白蛋白尿"
       ]
     }
+  },
+  "osteoporosis": {
+    "en": "Osteoporosis",
+    "zh-Hans": "骨质疏松症",
+    "aka": {
+      "en": [
+        "Thin bones",
+        "Low bone density",
+        "Fragility fracture",
+        "Osteopenia",
+        "Bone density scan",
+        "DXA"
+      ],
+      "zh-Hans": [
+        "骨质疏松",
+        "骨量减少",
+        "骨密度低",
+        "脆性骨折",
+        "骨密度检查"
+      ]
+    }
   }
 }

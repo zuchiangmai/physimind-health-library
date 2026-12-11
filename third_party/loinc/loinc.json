@@ -2,6 +2,11 @@
   "version": "2.83",
   "codes": [
     {
+      "code": "104938-6",
+      "name": "DXA Spine [T-score] Bone density",
+      "status": "ACTIVE"
+    },
+    {
       "code": "13457-7",
       "name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation",
       "status": "ACTIVE"
@@ -24,6 +29,11 @@
     {
       "code": "1742-6",
       "name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "17861-6",
+      "name": "Calcium [Mass/volume] in Serum or Plasma",
       "status": "ACTIVE"
     },
     {
@@ -87,6 +97,11 @@
       "status": "ACTIVE"
     },
     {
+      "code": "38264-8",
+      "name": "DXA Hip [T-score] Bone density",
+      "status": "ACTIVE"
+    },
+    {
       "code": "39156-5",
       "name": "Body mass index (BMI) [Ratio]",
       "status": "ACTIVE"
@@ -99,6 +114,11 @@
     {
       "code": "5385-0",
       "name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "62292-8",
+      "name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
       "status": "ACTIVE"
     },
     {
