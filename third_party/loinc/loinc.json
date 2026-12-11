@@ -72,8 +72,18 @@
       "status": "ACTIVE"
     },
     {
+      "code": "2276-4",
+      "name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
       "code": "2324-2",
       "name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "2502-3",
+      "name": "Iron saturation [Mass Fraction] in Serum or Plasma",
       "status": "ACTIVE"
     },
     {
@@ -139,6 +149,11 @@
     {
       "code": "62292-8",
       "name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "718-7",
+      "name": "Hemoglobin [Mass/volume] in Blood",
       "status": "ACTIVE"
     },
     {

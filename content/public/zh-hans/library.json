@@ -134,6 +134,15 @@
       "id": "gerd",
       "icd11": "DA22",
       "metrics": []
+    },
+    {
+      "id": "iron-deficiency-anaemia",
+      "icd11": "3A00",
+      "metrics": [
+        "718-7",
+        "2276-4",
+        "2502-3"
+      ]
     }
   ]
 }
