@@ -22,6 +22,16 @@
       "status": "ACTIVE"
     },
     {
+      "code": "1742-6",
+      "name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "1920-8",
+      "name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
       "code": "2085-9",
       "name": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
       "status": "ACTIVE"
@@ -29,6 +39,11 @@
     {
       "code": "2093-3",
       "name": "Cholesterol [Mass/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "2324-2",
+      "name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
       "status": "ACTIVE"
     },
     {
@@ -74,6 +89,11 @@
     {
       "code": "5385-0",
       "name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "777-3",
+      "name": "Platelets [#/volume] in Blood by Automated count",
       "status": "ACTIVE"
     },
     {

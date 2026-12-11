@@ -18,6 +18,14 @@
       }
     },
     {
+      "id": "13",
+      "uri": "http://id.who.int/icd/release/11/mms/1256772020",
+      "who": {
+        "en": "Diseases of the digestive system",
+        "zh": "消化系统疾病"
+      }
+    },
+    {
       "id": "15",
       "uri": "http://id.who.int/icd/release/11/mms/1473673350",
       "who": {
@@ -88,6 +96,15 @@
       "who": {
         "en": "Essential hypertension",
         "zh": "原发性高血压"
+      }
+    },
+    {
+      "code": "DB92",
+      "chapter": "13",
+      "uri": "http://id.who.int/icd/release/11/mms/1912806631",
+      "who": {
+        "en": "Non-alcoholic fatty liver disease",
+        "zh": "非酒精性脂肪性肝病"
       }
     },
     {
