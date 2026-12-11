@@ -148,6 +148,14 @@
       "id": "knee-osteoarthritis",
       "icd11": "FA01",
       "metrics": []
+    },
+    {
+      "id": "atrial-fibrillation",
+      "icd11": "BC81.3",
+      "metrics": [
+        "8867-4",
+        "6301-6"
+      ]
     }
   ]
 }
