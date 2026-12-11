@@ -295,5 +295,24 @@
         "膝关节退变"
       ]
     }
+  },
+  "atrial-fibrillation": {
+    "en": "Atrial fibrillation",
+    "zh-Hans": "心房颤动",
+    "aka": {
+      "en": [
+        "AF",
+        "AFib",
+        "Irregular heartbeat",
+        "Irregular pulse",
+        "Paroxysmal atrial fibrillation"
+      ],
+      "zh-Hans": [
+        "房颤",
+        "心律不齐",
+        "阵发性房颤",
+        "持续性房颤"
+      ]
+    }
   }
 }

@@ -152,6 +152,11 @@
       "status": "ACTIVE"
     },
     {
+      "code": "6301-6",
+      "name": "INR in Platelet poor plasma by Coagulation assay",
+      "status": "ACTIVE"
+    },
+    {
       "code": "718-7",
       "name": "Hemoglobin [Mass/volume] in Blood",
       "status": "ACTIVE"
@@ -174,6 +179,11 @@
     {
       "code": "8480-6",
       "name": "Systolic blood pressure",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "8867-4",
+      "name": "Heart rate",
       "status": "ACTIVE"
     },
     {
