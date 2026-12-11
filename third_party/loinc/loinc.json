@@ -42,6 +42,21 @@
       "status": "ACTIVE"
     },
     {
+      "code": "19926-5",
+      "name": "FEV1/FVC",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "19935-6",
+      "name": "Maximum expiratory gas flow Respiratory system airway by Peak flow meter",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "20150-9",
+      "name": "FEV1",
+      "status": "ACTIVE"
+    },
+    {
       "code": "2085-9",
       "name": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
       "status": "ACTIVE"

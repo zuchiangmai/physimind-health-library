@@ -195,5 +195,23 @@
         "骨密度检查"
       ]
     }
+  },
+  "asthma": {
+    "en": "Asthma",
+    "zh-Hans": "哮喘",
+    "aka": {
+      "en": [
+        "Bronchial asthma",
+        "Wheezing",
+        "Asthma attack",
+        "Inhaler"
+      ],
+      "zh-Hans": [
+        "支气管哮喘",
+        "哮喘发作",
+        "喘息",
+        "吸入剂"
+      ]
+    }
   }
 }
