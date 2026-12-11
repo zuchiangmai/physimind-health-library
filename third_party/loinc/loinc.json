@@ -52,6 +52,11 @@
       "status": "ACTIVE"
     },
     {
+      "code": "3051-0",
+      "name": "Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
       "code": "3084-1",
       "name": "Urate [Mass/volume] in Serum or Plasma",
       "status": "ACTIVE"
@@ -64,6 +69,11 @@
     {
       "code": "4548-4",
       "name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "5385-0",
+      "name": "Thyrotropin receptor Ab [Units/volume] in Serum",
       "status": "ACTIVE"
     },
     {
