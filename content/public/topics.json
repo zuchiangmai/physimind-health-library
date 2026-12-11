@@ -154,5 +154,25 @@
         "代谢相关脂肪性肝炎"
       ]
     }
+  },
+  "chronic-kidney-disease": {
+    "en": "Chronic kidney disease",
+    "zh-Hans": "慢性肾脏病",
+    "aka": {
+      "en": [
+        "CKD",
+        "Kidney disease",
+        "Reduced kidney function",
+        "Albuminuria",
+        "Protein in urine"
+      ],
+      "zh-Hans": [
+        "慢性肾病",
+        "肾功能不全",
+        "肾功能下降",
+        "蛋白尿",
+        "白蛋白尿"
+      ]
+    }
   }
 }

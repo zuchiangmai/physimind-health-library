@@ -42,6 +42,11 @@
       "status": "ACTIVE"
     },
     {
+      "code": "2160-0",
+      "name": "Creatinine [Mass/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
       "code": "2324-2",
       "name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
       "status": "ACTIVE"
@@ -49,6 +54,11 @@
     {
       "code": "2571-8",
       "name": "Triglyceride [Mass/volume] in Serum or Plasma",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "2823-3",
+      "name": "Potassium [Moles/volume] in Serum or Plasma",
       "status": "ACTIVE"
     },
     {
@@ -109,6 +119,16 @@
     {
       "code": "8480-6",
       "name": "Systolic blood pressure",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "9318-7",
+      "name": "Albumin/Creatinine [Mass Ratio] in Urine",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "98979-8",
+      "name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M",
       "status": "ACTIVE"
     }
   ]
