@@ -213,5 +213,25 @@
         "吸入剂"
       ]
     }
+  },
+  "copd": {
+    "en": "COPD",
+    "zh-Hans": "慢性阻塞性肺疾病",
+    "aka": {
+      "en": [
+        "Chronic obstructive pulmonary disease",
+        "Emphysema",
+        "Chronic bronchitis",
+        "COPD flare-up",
+        "Lung attack"
+      ],
+      "zh-Hans": [
+        "慢阻肺",
+        "慢阻肺病",
+        "肺气肿",
+        "慢性支气管炎",
+        "慢阻肺急性加重"
+      ]
+    }
   }
 }

@@ -132,6 +132,11 @@
       "status": "ACTIVE"
     },
     {
+      "code": "59408-5",
+      "name": "Oxygen saturation in Arterial blood by Pulse oximetry",
+      "status": "ACTIVE"
+    },
+    {
       "code": "62292-8",
       "name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
       "status": "ACTIVE"

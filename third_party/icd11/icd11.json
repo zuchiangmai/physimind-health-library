@@ -115,6 +115,15 @@
       }
     },
     {
+      "code": "CA22",
+      "chapter": "12",
+      "uri": "http://id.who.int/icd/release/11/mms/133207228",
+      "who": {
+        "en": "Chronic obstructive pulmonary disease",
+        "zh": "慢性阻塞性肺疾病"
+      }
+    },
+    {
       "code": "CA23",
       "chapter": "12",
       "uri": "http://id.who.int/icd/release/11/mms/1656445230",
