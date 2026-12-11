@@ -131,5 +131,28 @@
         "亚临床甲亢"
       ]
     }
+  },
+  "fatty-liver": {
+    "en": "Fatty liver disease",
+    "zh-Hans": "脂肪性肝病",
+    "aka": {
+      "en": [
+        "MASLD",
+        "Metabolic dysfunction-associated steatotic liver disease",
+        "NAFLD",
+        "Non-alcoholic fatty liver disease",
+        "MASH",
+        "NASH",
+        "Fatty liver"
+      ],
+      "zh-Hans": [
+        "脂肪肝",
+        "代谢相关脂肪性肝病",
+        "MAFLD",
+        "非酒精性脂肪性肝病",
+        "NAFLD",
+        "代谢相关脂肪性肝炎"
+      ]
+    }
   }
 }
