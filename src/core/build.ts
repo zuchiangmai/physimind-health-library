@@ -484,7 +484,7 @@ export function build(input: BuildInput): BuildResult {
           icd = icdByCode.get(t.icd11);
           if (!icd) issues.error("icd.known", where, `ICD-11 code '${t.icd11}' is not in the pinned extract (run 'phl icd11 add')`);
           else if (!chapterAllowed(icd.chapter)) issues.error("icd.known", where, `ICD-11 chapter ${icd.chapter} is not allowed (01–22 only)`);
-          else if (/poison|toxic|harmful effects/i.test(icd.who.en)) issues.warn("icd.poison", where, "poisoning topics need the owner's explicit approval");
+          else if (/\bpoison|\btoxic effects?\b|harmful effects/i.test(icd.who.en)) issues.warn("icd.poison", where, "poisoning topics need the owner's explicit approval");
         }
       }
       const metrics = t.metrics === undefined ? [] : t.metrics;

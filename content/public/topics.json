@@ -110,5 +110,26 @@
         "亚临床甲减"
       ]
     }
+  },
+  "hyperthyroidism": {
+    "en": "Overactive thyroid",
+    "zh-Hans": "甲状腺功能亢进症",
+    "aka": {
+      "en": [
+        "Hyperthyroidism",
+        "Thyrotoxicosis",
+        "Graves' disease",
+        "Toxic nodular goitre",
+        "Subclinical hyperthyroidism"
+      ],
+      "zh-Hans": [
+        "甲亢",
+        "甲状腺毒症",
+        "格雷夫斯病",
+        "Graves病",
+        "毒性结节性甲状腺肿",
+        "亚临床甲亢"
+      ]
+    }
   }
 }

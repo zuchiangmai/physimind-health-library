@@ -140,6 +140,18 @@ describe("library rules", () => {
     g["content/public/en/library.json"] = (g["content/public/en/library.json"] as string).replace("FA25", "ZZ99");
     assert.ok(rules(g).includes("icd.known"));
   });
+  it("flags poisoning titles but not thyrotoxicosis", () => {
+    const withTitle = (title: string) => {
+      const f = baseFiles();
+      f["third_party/icd11/icd11.json"] = (f["third_party/icd11/icd11.json"] as string).replace('"en": "Gout"', `"en": "${title}"`);
+      return rules(f, "warning");
+    };
+    assert.ok(withTitle("Poisoning by drugs").includes("icd.poison"));
+    assert.ok(withTitle("Harmful effects of alcohol").includes("icd.poison"));
+    assert.ok(withTitle("Toxic effects of metals").includes("icd.poison"));
+    assert.ok(!withTitle("Thyrotoxicosis").includes("icd.poison"));
+    assert.ok(!withTitle("Toxic multinodular goitre").includes("icd.poison"));
+  });
   it("rejects chapters outside 01–22", () => {
     const f = baseFiles();
     f["content/public/en/library.json"] = (f["content/public/en/library.json"] as string).replace('"gout","icd11":"FA25"', '"checkup","icd11":"QA00"');
