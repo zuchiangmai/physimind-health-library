@@ -335,5 +335,26 @@
         "射血分数保留的心衰"
       ]
     }
+  },
+  "coronary-heart-disease": {
+    "en": "Coronary heart disease",
+    "zh-Hans": "冠心病",
+    "aka": {
+      "en": [
+        "Stable angina",
+        "Angina",
+        "Chronic coronary syndrome",
+        "Coronary artery disease",
+        "Ischaemic heart disease",
+        "Chest pain on exertion"
+      ],
+      "zh-Hans": [
+        "冠状动脉粥样硬化性心脏病",
+        "稳定型心绞痛",
+        "心绞痛",
+        "慢性冠脉综合征",
+        "缺血性心脏病"
+      ]
+    }
   }
 }

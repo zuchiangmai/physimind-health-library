@@ -132,6 +132,15 @@
       }
     },
     {
+      "code": "BA40.1",
+      "chapter": "11",
+      "uri": "http://id.who.int/icd/release/11/mms/216789527",
+      "who": {
+        "en": "Stable angina",
+        "zh": "稳定性心绞痛"
+      }
+    },
+    {
       "code": "BC81.3",
       "chapter": "11",
       "uri": "http://id.who.int/icd/release/11/mms/171698302",
