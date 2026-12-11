@@ -275,5 +275,25 @@
         "血红蛋白低"
       ]
     }
+  },
+  "knee-osteoarthritis": {
+    "en": "Knee osteoarthritis",
+    "zh-Hans": "膝骨关节炎",
+    "aka": {
+      "en": [
+        "Osteoarthritis of the knee",
+        "Knee arthritis",
+        "Wear and tear arthritis",
+        "Knee OA",
+        "Degenerative knee"
+      ],
+      "zh-Hans": [
+        "膝关节骨关节炎",
+        "膝关节炎",
+        "骨性关节炎",
+        "退行性膝关节病",
+        "膝关节退变"
+      ]
+    }
   }
 }
